@@ -27,7 +27,9 @@ const navLinks = [
     ],
   },
   { label: "Pricing", href: "/pricing" },
-  { label: "Changelog", href: "/changelog" },
+  { label: "Docs", href: "/docs" },
+  { label: "Support", href: "/support" },
+  { label: "Dashboard", href: "/dashboard" },
   { label: "Demo", href: "/demo" },
 ];
 
@@ -60,6 +62,8 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        
+        {/* Logo */}
         <Link to="/" className="flex items-center gap-2 group">
           <div className="w-7 h-7 relative transition-transform group-hover:scale-110">
             <svg viewBox="0 0 100 100" fill="none">
@@ -72,12 +76,12 @@ export default function Navbar() {
               />
             </svg>
           </div>
-
           <span className="text-white font-semibold text-[15px] tracking-tight">
             VeriLex AI
           </span>
         </Link>
 
+        {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-2">
           {navLinks.map((link) => (
             <div
@@ -87,7 +91,7 @@ export default function Navbar() {
               onMouseLeave={() => setActiveDropdown(null)}
             >
               <Link
-                to={link.href || "#"}
+                to={link.href}
                 className={`relative flex items-center gap-1 px-3 py-2 rounded-md text-[13.5px] font-medium transition-all ${
                   location.pathname === link.href
                     ? "text-white"
@@ -113,6 +117,7 @@ export default function Navbar() {
                 )}
               </Link>
 
+              {/* Dropdown */}
               <AnimatePresence>
                 {link.dropdown && activeDropdown === link.label && (
                   <motion.div
@@ -122,21 +127,19 @@ export default function Navbar() {
                     transition={{ duration: 0.16 }}
                     className="absolute top-full left-1/2 -translate-x-1/2 pt-3"
                   >
-                    <div className="bg-[#111] border border-white/10 rounded-xl p-2 w-64 shadow-2xl shadow-black/50 backdrop-blur-xl">
+                    <div className="bg-[#111] border border-white/10 rounded-xl p-2 w-64 shadow-2xl backdrop-blur-xl">
                       {link.dropdown.map((item) => (
-                        <Link
+                        <div
                           key={item.label}
-                          to="#"
-                          className="block px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors group"
+                          className="block px-3 py-2 rounded-lg hover:bg-white/[0.06] transition-colors"
                         >
-                          <div className="text-[13px] font-medium text-white/90 group-hover:text-white">
+                          <div className="text-[13px] font-medium text-white">
                             {item.label}
                           </div>
-
                           <div className="text-[12px] text-white/40 mt-0.5">
                             {item.desc}
                           </div>
-                        </Link>
+                        </div>
                       ))}
                     </div>
                   </motion.div>
@@ -146,6 +149,7 @@ export default function Navbar() {
           ))}
         </nav>
 
+        {/* Auth Buttons */}
         <div className="hidden md:flex items-center gap-3">
           <Link
             to="/login"
@@ -155,13 +159,14 @@ export default function Navbar() {
           </Link>
 
           <Link
-            to="/signup"
-            className="text-[13.5px] font-semibold text-black bg-white hover:bg-white/90 px-4 py-2 rounded-lg transition-all hover:scale-[1.03]"
+            to="/register"
+            className="text-[13.5px] font-semibold text-black bg-white px-4 py-2 rounded-lg hover:scale-[1.03] transition-all"
           >
             Sign up
           </Link>
         </div>
 
+        {/* Mobile Toggle */}
         <button
           className="md:hidden text-white/70 hover:text-white"
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -170,6 +175,7 @@ export default function Navbar() {
         </button>
       </div>
 
+      {/* Mobile Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -177,30 +183,27 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden bg-[#0a0a0a] border-b border-white/[0.06] overflow-hidden"
+            className="md:hidden bg-[#0a0a0a] border-b border-white/[0.06]"
           >
-            <div className="px-6 py-4 flex flex-col gap-1">
+            <div className="px-6 py-4 flex flex-col gap-2">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
-                  to={link.href || "#"}
-                  className="py-2.5 text-[14px] font-medium text-white/60 hover:text-white"
+                  to={link.href}
+                  className="py-2 text-white/70 hover:text-white"
                 >
                   {link.label}
                 </Link>
               ))}
 
-              <div className="pt-4 mt-3 border-t border-white/[0.06] flex flex-col gap-2">
-                <Link
-                  to="/login"
-                  className="py-2.5 text-[14px] font-medium text-white/60"
-                >
+              <div className="pt-4 border-t border-white/[0.06] flex flex-col gap-2">
+                <Link to="/login" className="py-2 text-white/70">
                   Log in
                 </Link>
 
                 <Link
-                  to="/signup"
-                  className="py-2.5 text-[14px] font-semibold text-center text-black bg-white rounded-lg"
+                  to="/register"
+                  className="py-2 text-center bg-white text-black rounded-lg"
                 >
                   Sign up
                 </Link>
